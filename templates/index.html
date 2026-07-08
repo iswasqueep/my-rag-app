@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Policy RAG Assistant</title>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 850px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            height: 85vh;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #1a365d;
+            color: white;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .search-scope-banner {
+            background: #e2e8f0;
+            color: #4a5568;
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #cbd5e0;
+            font-weight: 500;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .user-message {
+            text-align: right;
+            color: #2b6cb0;
+            font-weight: bold;
+        }
+
+        .bot-message {
+            text-align: left;
+            color: #2d3748;
+            background: #edf2f7;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .answer-text {
+            white-space: pre-wrap;
+        }
+
+        .citation-section {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid #cbd5e0;
+            font-size: 0.85rem;
+            color: #4a5568;
+        }
+
+        .citation-section strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #1a365d;
+        }
+
+        .citation-card {
+            margin-top: 10px;
+            padding: 10px 12px;
+            background: #ffffff;
+            border-left: 4px solid #3182ce;
+            border-radius: 6px;
+        }
+
+        .citation-title {
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 3px;
+        }
+
+        .citation-meta {
+            font-size: 0.75rem;
+            color: #718096;
+            margin-bottom: 8px;
+        }
+
+        .citation-snippet {
+            background: #f7fafc;
+            padding: 8px;
+            border-radius: 4px;
+            color: #2d3748;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .metadata {
+            font-size: 0.75rem;
+            color: #a0aec0;
+            text-align: right;
+            margin-top: 6px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 15px;
+            background: #f7fafc;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .chat-input-area button {
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .btn-send {
+            background: #3182ce;
+        }
+
+        .btn-send:hover {
+            background: #2b6cb0;
+        }
+
+        .btn-clear {
+            background: #e53e3e;
+        }
+
+        .btn-clear:hover {
+            background: #c53030;
+        }
+
+        .loading-message {
+            font-style: italic;
+            color: #718096;
+        }
+    </style>
+</head>
+
+<body>
+<div class="chat-container">
+    <div class="chat-header">
+        Internal Corporate Policy AI Assistant
+    </div>
+
+    <div class="search-scope-banner">
+        🔍 <strong>Current Scope:</strong> Nigerian Banking Cybersecurity Policy Handbook
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+        <div class="message bot-message">
+            Hello! Ask me any questions regarding the cybersecurity handbook guidelines.
+        </div>
+    </div>
+
+    <div class="chat-input-area">
+        <input type="text" id="userInput" placeholder="Ask about compliance, audits, access controls..." onkeypress="handleKeyPress(event)">
+        <button class="btn-send" onclick="sendMessage()">Send</button>
+        <button class="btn-clear" onclick="triggerClearBuffer()">Clear Chat</button>
+    </div>
+</div>
+
+<script>
+    let messageCounter = 0;
+
+    function handleKeyPress(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    }
+
+    async function triggerClearBuffer() {
+        const chatMessages = document.getElementById("chatMessages");
+        document.getElementById("userInput").value = "";
+
+        chatMessages.innerHTML = `
+            <div class="message bot-message">
+                Hello! Ask me any questions regarding the cybersecurity handbook guidelines.
+            </div>
+        `;
+
+        try {
+            await fetch("/clear", { method: "POST" });
+        } catch (e) {
+            console.error("Failed to notify backend of buffer clear:", e);
+        }
+    }
+
+    async function sendMessage() {
+        const inputField = document.getElementById("userInput");
+        const question = inputField.value.trim();
+
+        if (!question) return;
+
+        const chatMessages = document.getElementById("chatMessages");
+
+        if (question.toLowerCase() === "clear buffer") {
+            await triggerClearBuffer();
+            return;
+        }
+
+        chatMessages.innerHTML += `<div class="message user-message">You: ${escapeHtml(question)}</div>`;
+        inputField.value = "";
+
+        messageCounter++;
+        const loadingId = "loading-" + Date.now() + "-" + messageCounter;
+
+        chatMessages.innerHTML += `
+            <div class="message bot-message loading-message" id="${loadingId}">
+                Processing request...
+            </div>
+        `;
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        try {
+            const response = await fetch("/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ question: question })
+            });
+
+            const data = await response.json();
+
+            let botHtml = `<div class="answer-text">${escapeHtml(data.answer)}</div>`;
+
+            if (data.citations && data.citations.length > 0) {
+                botHtml += `<div class="citation-section"><strong>Sources cited:</strong>`;
+
+                data.citations.forEach((cite, index) => {
+                    const title = cite.title || "Untitled Source";
+                    const page = cite.page || "N/A";
+                    const score = cite.similarity_score ? Number(cite.similarity_score).toFixed(3) : null;
+                    const snippet = cite.content || cite.snippet || "No supporting snippet available.";
+
+                    botHtml += `
+                        <div class="citation-card">
+                            <div class="citation-title">${index + 1}. ${escapeHtml(title)}</div>
+                            <div class="citation-meta">
+                                Page ${escapeHtml(page)}${score ? ` • Score: ${escapeHtml(score)}` : ""}
+                            </div>
+                            <div class="citation-snippet">
+                                ${escapeHtml(snippet.substring(0, 350))}${snippet.length > 350 ? "..." : ""}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                botHtml += `</div>`;
+            }
+
+            botHtml += `<div class="metadata">Latency: ${data.latency_ms}ms</div>`;
+
+            const loader = document.getElementById(loadingId);
+
+            if (loader) {
+                loader.classList.remove("loading-message");
+                loader.innerHTML = botHtml;
+            }
+
+        } catch (error) {
+            const loader = document.getElementById(loadingId);
+
+            if (loader) {
+                loader.style.color = "red";
+                loader.classList.remove("loading-message");
+                loader.innerHTML = "Connection error. Could not process query.";
+            }
+        }
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function escapeHtml(text) {
+        if (text === null || text === undefined) return "";
+
+        return String(text)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+</script>
+</body>
+</html>

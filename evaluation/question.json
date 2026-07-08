@@ -1,0 +1,102 @@
+[
+    {
+        "id": 1,
+        "question": "Summarize Chapter 1 of the handbook.",
+        "expected": "Purpose and Objectives"
+    },
+    {
+        "id": 2,
+        "question": "Summarize Chapter 2 of the handbook.",
+        "expected": "Scope and Applicability"
+    },
+    {
+        "id": 3,
+        "question": "Summarize Chapter 3 of the handbook.",
+        "expected": "Governance Structure"
+    },
+    {
+        "id": 4,
+        "question": "What does the Password Policy require?",
+        "expected": "Password Policy"
+    },
+    {
+        "id": 5,
+        "question": "Explain the Privileged Access Management Policy.",
+        "expected": "PAM Policy"
+    },
+    {
+        "id": 6,
+        "question": "What are the requirements for Multi-Factor Authentication?",
+        "expected": "Access Control"
+    },
+    {
+        "id": 7,
+        "question": "Explain the Incident Response Policy.",
+        "expected": "Incident Response"
+    },
+    {
+        "id": 8,
+        "question": "What is the purpose of the Acceptable Use Policy?",
+        "expected": "Acceptable Use Policy"
+    },
+    {
+        "id": 9,
+        "question": "What controls exist for Remote Access?",
+        "expected": "Remote Access Policy"
+    },
+    {
+        "id": 10,
+        "question": "Explain the VPN Policy.",
+        "expected": "Remote Access Policy"
+    },
+    {
+        "id": 11,
+        "question": "What are the Third-Party Risk requirements?",
+        "expected": "Third-Party Risk Management"
+    },
+    {
+        "id": 12,
+        "question": "Explain the BYOD Policy.",
+        "expected": "BYOD Policy"
+    },
+    {
+        "id": 13,
+        "question": "Describe the Email and Internet Usage Policy.",
+        "expected": "Email Policy"
+    },
+    {
+        "id": 14,
+        "question": "Explain the Data Classification Policy.",
+        "expected": "Data Classification"
+    },
+    {
+        "id": 15,
+        "question": "What cybersecurity awareness requirements exist?",
+        "expected": "Cybersecurity Awareness Policy"
+    },
+    {
+        "id": 16,
+        "question": "Explain the Database Security Policy.",
+        "expected": "Database Security"
+    },
+    {
+        "id": 17,
+        "question": "How should privileged accounts be monitored?",
+        "expected": "PAM Policy"
+    },
+    {
+        "id": 18,
+        "question": "What audit requirements are specified?",
+        "expected": "Audit"
+    },
+    {
+        "id": 19,
+        "question": "How should third-party vendors be assessed?",
+        "expected": "Third-Party Risk Management"
+    },
+    {
+        "id": 20,
+        "question": "What should happen when a security incident occurs?",
+        "expected": "Incident Response"
+    }
+]
