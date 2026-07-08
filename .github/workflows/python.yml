@@ -26,10 +26,10 @@ jobs:
         run: python -m pip install --upgrade pip
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt
 
-      - name: Check application imports
-        run: python -c "import app; print('App import successful')"
+      - name: Build/import check
+        run: python -c "import app; print('App imported successfully')"
 
-      - name: Check ingestion script imports
-        run: python -c "import ingest; print('Ingest import successful')"
+      - name: Ingestion script import check
+        run: python -c "import ingest; print('Ingest imported successfully')"
