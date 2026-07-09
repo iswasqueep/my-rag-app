@@ -1,4 +1,6 @@
 import time
+import os
+from app import app
 from flask import Flask, request, jsonify, render_template
 
 from config import LLM_MODEL, EMBEDDING_MODEL
@@ -57,4 +59,6 @@ def clear_buffer():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    # Fallback to 5000 locally, but use Render's dynamic port in production
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
