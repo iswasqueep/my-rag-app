@@ -1,6 +1,5 @@
 import time
 import os
-from app import app
 from flask import Flask, request, jsonify, render_template
 
 from config import LLM_MODEL, EMBEDDING_MODEL
