@@ -211,7 +211,7 @@ def retrieve_chunks(query: str, k: int = 5):
         return chapter_chunks
 
     keyword_chunks = keyword_policy_search(query, limit=k)
-    vector_chunks = vector_search(query, k=20, final_k=k)
+    vector_chunks = vector_search(query, k=8, final_k=k)
 
     combined = keyword_chunks + vector_chunks
 
